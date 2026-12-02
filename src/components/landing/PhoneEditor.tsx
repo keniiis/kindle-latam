@@ -93,7 +93,17 @@ function Switch({ on }: { on: boolean }) {
   );
 }
 
-export default function PhoneEditor() {
+export default function PhoneEditor({ locale = "es" }: { locale?: "es" | "en" }) {
+  const isEn = locale === "en";
+  const fontLabel: Record<FontId, string> = isEn
+    ? { rounded: "Rounded", serif: "Serif", mono: "Mono" }
+    : FONT_LABEL;
+  const quoteText = isEn
+    ? "It is only with the heart that one can see rightly; what is essential is invisible to the eye."
+    : TEXT;
+  const quoteAuthor = isEn ? "Antoine de Saint-Exupéry" : AUTHOR;
+  const quoteBook = isEn ? "The Little Prince" : BOOK;
+
   const rootRef = useRef<HTMLDivElement>(null);
   const [stepIdx, setStepIdx] = useState(0);
   const [active, setActive] = useState(true);
@@ -170,11 +180,11 @@ export default function PhoneEditor() {
   });
 
   const tools: { id: Tool; label: string; icon: React.ReactNode }[] = [
-    { id: "fondo", label: "Fondo", icon: <Square className="h-[22px] w-[22px]" /> },
-    { id: "detalles", label: "Detalles", icon: <Droplet className="h-[22px] w-[22px]" /> },
-    { id: "fuente", label: FONT_LABEL[state.font], icon: <Type className="h-[22px] w-[22px]" /> },
-    { id: "diseno", label: "Diseño", icon: left ? <AlignLeft className="h-[22px] w-[22px]" /> : <AlignCenter className="h-[22px] w-[22px]" /> },
-    { id: "mas", label: "Más", icon: <SlidersHorizontal className="h-[22px] w-[22px]" /> },
+    { id: "fondo", label: isEn ? "Background" : "Fondo", icon: <Square className="h-[22px] w-[22px]" /> },
+    { id: "detalles", label: isEn ? "Details" : "Detalles", icon: <Droplet className="h-[22px] w-[22px]" /> },
+    { id: "fuente", label: fontLabel[state.font], icon: <Type className="h-[22px] w-[22px]" /> },
+    { id: "diseno", label: isEn ? "Layout" : "Diseño", icon: left ? <AlignLeft className="h-[22px] w-[22px]" /> : <AlignCenter className="h-[22px] w-[22px]" /> },
+    { id: "mas", label: isEn ? "More" : "Más", icon: <SlidersHorizontal className="h-[22px] w-[22px]" /> },
   ];
 
   const fontClass =
@@ -198,7 +208,7 @@ export default function PhoneEditor() {
         {/* cabecera como la app */}
         <div className="pointer-events-none flex items-center justify-between px-4 pt-2.5 pb-3">
           <span className="grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm"><X className="h-5 w-5" /></span>
-          <p className="text-[17px] font-bold tracking-tight">Crear imagen</p>
+          <p className="text-[17px] font-bold tracking-tight">{isEn ? "Create image" : "Crear imagen"}</p>
           <span className="grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm"><RotateCcw className="h-[18px] w-[18px]" /></span>
         </div>
 
@@ -214,13 +224,13 @@ export default function PhoneEditor() {
                 className={`${fontClass} transition-all duration-500`}
                 style={{ color: fondo.ink, fontSize: post ? 20 : 23, lineHeight: 1.3 }}
               >
-                “{TEXT}”
+                “{quoteText}”
               </p>
             </div>
             <div className="flex flex-col items-center pt-3">
               <span className={`mb-3 h-[4px] w-14 rounded-full transition-all duration-500 ${state.showWatermark ? "opacity-100" : "opacity-0"}`} style={{ background: state.accent }} />
-              <p className={`text-center text-[11px] font-bold uppercase transition-all duration-500 ${state.showAuthor ? "opacity-100" : "opacity-0"}`} style={{ color: fondo.ink, letterSpacing: "0.2em" }}>{AUTHOR}</p>
-              <p className={`mt-1 text-center text-[11px] transition-all duration-500 ${state.showTitle ? "opacity-65" : "opacity-0"}`} style={{ color: fondo.ink }}>{BOOK}</p>
+              <p className={`text-center text-[11px] font-bold uppercase transition-all duration-500 ${state.showAuthor ? "opacity-100" : "opacity-0"}`} style={{ color: fondo.ink, letterSpacing: "0.2em" }}>{quoteAuthor}</p>
+              <p className={`mt-1 text-center text-[11px] transition-all duration-500 ${state.showTitle ? "opacity-65" : "opacity-0"}`} style={{ color: fondo.ink }}>{quoteBook}</p>
               <div className={`mt-3 flex items-center justify-center gap-1.5 text-[10px] font-bold transition-all duration-500 ${state.showWatermark ? "opacity-50" : "opacity-0"}`} style={{ color: fondo.ink }}>
                 <span className="h-2 w-2 rounded-full" style={{ background: state.accent }} /> CitandoAndo
               </div>
@@ -260,12 +270,12 @@ export default function PhoneEditor() {
             {cur.tool === "mas" && (
               <div className="space-y-2">
                 <div className="flex rounded-[14px] bg-[#F4F4F2] p-[3px]">
-                  {([["story", "Historia 9:16"], ["post", "Publicación 1:1"]] as const).map(([id, label]) => (
+                  {([["story", isEn ? "Story 9:16" : "Historia 9:16"], ["post", isEn ? "Post 1:1" : "Publicación 1:1"]] as const).map(([id, label]) => (
                     <span key={id} className={`flex-1 rounded-[11px] py-2 text-center text-[12px] font-bold transition-all duration-300 ${state.format === id ? "bg-white text-[#3F5B3A] shadow-sm" : "text-ink/70"}`}>{label}</span>
                   ))}
                 </div>
                 <div className="grid grid-cols-3 gap-2">
-                  {([["Título", state.showTitle], ["Autor", state.showAuthor], ["Marca", state.showWatermark]] as const).map(([label, on]) => (
+                  {([[isEn ? "Title" : "Título", state.showTitle], [isEn ? "Author" : "Autor", state.showAuthor], [isEn ? "Brand" : "Marca", state.showWatermark]] as const).map(([label, on]) => (
                     <span key={label} className="flex items-center justify-between rounded-xl bg-white px-2.5 py-2 text-[12px] font-semibold shadow-sm">
                       {label}
                       <Switch on={on} />
@@ -278,10 +288,10 @@ export default function PhoneEditor() {
 
           <div className="pointer-events-none mt-3 flex gap-2.5">
             <span className="flex-1 rounded-full border border-ink/15 bg-white py-3.5 text-center text-[14.5px] font-bold">
-              Guardar en Fotos
+              {isEn ? "Save to Photos" : "Guardar en Fotos"}
             </span>
             <span className={`flex flex-[1.15] items-center justify-between rounded-full py-1.5 pl-6 pr-1.5 text-[14.5px] font-bold text-white transition-all duration-300 ${finale ? "bg-[#2c4427] scale-[1.03] shadow-xl" : "bg-ink"}`}>
-              Compartir
+              {isEn ? "Share" : "Compartir"}
               <span className={`grid h-11 w-11 place-items-center rounded-full text-ink transition-all duration-300 ${finale ? "bg-white scale-110" : "bg-[#A9C79A]"}`}><Upload className="h-5 w-5" /></span>
             </span>
           </div>
@@ -302,7 +312,7 @@ export default function PhoneEditor() {
       </div>
       <p className="mt-3 text-center font-jbmono text-[10.5px] uppercase tracking-[0.18em] text-ink/40">
         <span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#3F5B3A] align-middle" />
-        Demo automática en bucle · así es «Crear imagen» en la app
+        {isEn ? 'Auto-looping demo · real "Create image" screen in the app' : "Demo automática en bucle · así es «Crear imagen» en la app"}
       </p>
     </div>
   );

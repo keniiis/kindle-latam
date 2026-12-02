@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import LandingSiteEn from '@/components/landing/LandingSiteEn';
+import LandingSite from '@/components/landing/LandingSite';
 import { APP_CONFIG } from '@/lib/landing/download';
 import { organizationLd, websiteLd, jsonLdString } from '@/lib/seo';
 
@@ -50,7 +50,7 @@ export default function EnglishHomePage() {
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
-            <LandingSiteEn />
+            <LandingSite locale="en" />
         </>
     );
 }

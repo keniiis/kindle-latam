@@ -19,8 +19,28 @@ function Apple({ className = "" }: { className?: string }) {
 /* ── Insignia oficial de Apple ("Descargar en la App Store") ──
    Se usa tal cual la entrega Apple (sin modificarla) y enlaza a la ficha cuando la app está publicada.
    Mientras no lo esté, se muestra la etiqueta informativa de la beta. */
-export function StoreButtons({ compact = false, large = false }: { compact?: boolean; large?: boolean; onSoon?: () => void }) {
+export function StoreButtons({ compact = false, large = false, locale = "es" }: { compact?: boolean; large?: boolean; onSoon?: () => void; locale?: "es" | "en" }) {
+  const isEn = locale === "en";
   if (APP_CONFIG.APPLE_LIVE && APP_CONFIG.APPLE_URL !== "#") {
+    if (isEn) {
+      return (
+        <div className="flex">
+          <a
+            href={APP_CONFIG.APPLE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download CitandoAndo on the App Store"
+            className="inline-flex items-center gap-3 rounded-xl bg-black px-4 py-2 text-white border border-white/15 transition-transform hover:-translate-y-0.5"
+          >
+            <Apple className={large ? "h-7 w-7 shrink-0" : "h-6 w-6 shrink-0"} />
+            <span className="leading-tight text-left">
+              <span className="block text-[10px] tracking-wide opacity-80">Download on the</span>
+              <span className={`font-semibold ${large ? "text-[19px]" : "text-[16px]"}`}>App Store</span>
+            </span>
+          </a>
+        </div>
+      );
+    }
     return (
       <div className="flex">
         <a
@@ -47,7 +67,7 @@ export function StoreButtons({ compact = false, large = false }: { compact?: boo
       <div className="flex cursor-default select-none items-center gap-3 rounded-2xl bg-ink px-5 py-3 text-paper">
         <Apple className="h-7 w-7 shrink-0" />
         <span>
-          <span className="block text-[10.5px] uppercase tracking-widest opacity-60">Beta abierta en</span>
+          <span className="block text-[10.5px] uppercase tracking-widest opacity-60">{isEn ? "Open beta on" : "Beta abierta en"}</span>
           <span className={`font-bold ${compact ? "text-[15px]" : "text-[17px]"}`}>TestFlight</span>
         </span>
       </div>
@@ -56,7 +76,8 @@ export function StoreButtons({ compact = false, large = false }: { compact?: boo
 }
 
 /* ── Botón inteligente (abre la tienda de tu móvil) ─── */
-export function SmartDownloadButton({ big = false, light = false, openStore = false }: { big?: boolean; light?: boolean; openStore?: boolean }) {
+export function SmartDownloadButton({ big = false, light = false, openStore = false, locale = "es" }: { big?: boolean; light?: boolean; openStore?: boolean; locale?: "es" | "en" }) {
+  const isEn = locale === "en";
   const [platform, setPlatform] = useState<"ios" | "other">("other");
   // Se detecta tras la hidratación para que el HTML del servidor y el del cliente coincidan.
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -70,14 +91,15 @@ export function SmartDownloadButton({ big = false, light = false, openStore = fa
       } ${light ? "bg-paper text-ink hover:bg-white shadow-xl" : "bg-clay-deep text-white shadow-[0_18px_40px_-12px_rgba(199,67,31,0.6)] hover:bg-[#a8381a]"}`}
     >
       {platform === "ios" ? <Apple className="h-5 w-5" /> : <Download className="h-5 w-5" />}
-      Descargar gratis
+      {isEn ? "Download Free" : "Descargar gratis"}
       <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-jbmono uppercase tracking-widest ${light ? "bg-ink/10" : "bg-black/15"}`}>{store}</span>
     </button>
   );
 }
 
 /* ── Sección principal de descarga ──────────────────── */
-export function DownloadSection() {
+export function DownloadSection({ locale = "es" }: { locale?: "es" | "en" }) {
+  const isEn = locale === "en";
   const [qrOk, setQrOk] = useState(true);
   return (
     <section id="descargar" className="defer-section bg-paper py-16 sm:py-24 scroll-mt-24">
@@ -89,28 +111,49 @@ export function DownloadSection() {
             <div className="absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-[#425F3B]/60 blur-[90px]" />
             <div className="relative grid lg:grid-cols-[1.1fr_0.9fr] gap-10 p-7 sm:p-12">
               <div>
-                <p className="font-jbmono text-[11px] uppercase tracking-[0.24em] text-gold">● {COPY.storeFree}</p>
+                <p className="font-jbmono text-[11px] uppercase tracking-[0.24em] text-gold">
+                  ● {isEn ? "Now on the App Store · free to start" : COPY.storeFree}
+                </p>
                 <h2 className="font-fraunces mt-3 text-4xl sm:text-6xl font-black leading-[0.95] tracking-tight">
-                  Llévala en el bolsillo.<br /><span className="italic font-light text-clay-soft">Subraya y comparte.</span>
+                  {isEn ? (
+                    <>Keep it in your pocket.<br /><span className="italic font-light text-clay-soft">Highlight and share.</span></>
+                  ) : (
+                    <>Llévala en el bolsillo.<br /><span className="italic font-light text-clay-soft">Subraya y comparte.</span></>
+                  )}
                 </h2>
                 <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-paper/65">
-                  Todo lo que has visto —biblioteca, estilos e imágenes listas para compartir— vive dentro de la app y no te pide ni el email.
+                  {isEn
+                    ? "Everything you've seen — library, styles, PDF export, and shareable images — lives inside the app and never even asks for your email."
+                    : "Todo lo que has visto —biblioteca, estilos e imágenes listas para compartir— vive dentro de la app y no te pide ni el email."}
                 </p>
-                {COPY.proNote && <p className="mt-3 max-w-md text-[13.5px] leading-relaxed text-paper/65">{COPY.proNote}</p>}
+                {COPY.proNote && (
+                  <p className="mt-3 max-w-md text-[13.5px] leading-relaxed text-paper/65">
+                    {isEn
+                      ? "Optional one-time Pro upgrade: custom colors, photo or book-cover backgrounds, and stickers. No subscription."
+                      : COPY.proNote}
+                  </p>
+                )}
                 <div className="mt-5 flex flex-wrap gap-2 text-[12.5px] font-semibold">
-                  {[
-                    { icon: <Apple className="h-3.5 w-3.5" />, t: "Solo en iOS por ahora" },
-                    { icon: <Zap className="h-3.5 w-3.5" />, t: "Sin registro" },
-                    { icon: <ShieldCheck className="h-3.5 w-3.5" />, t: "Tus citas, en tu iPhone" },
-                  ].map((b) => (
+                  {(isEn
+                    ? [
+                        { icon: <Apple className="h-3.5 w-3.5" />, t: "iOS only for now" },
+                        { icon: <Zap className="h-3.5 w-3.5" />, t: "No account" },
+                        { icon: <ShieldCheck className="h-3.5 w-3.5" />, t: "Your quotes, on your iPhone" },
+                      ]
+                    : [
+                        { icon: <Apple className="h-3.5 w-3.5" />, t: "Solo en iOS por ahora" },
+                        { icon: <Zap className="h-3.5 w-3.5" />, t: "Sin registro" },
+                        { icon: <ShieldCheck className="h-3.5 w-3.5" />, t: "Tus citas, en tu iPhone" },
+                      ]
+                  ).map((b) => (
                     <span key={b.t} className="flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.06] px-3.5 py-1.5">{b.icon}{b.t}</span>
                   ))}
                 </div>
                 <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
-                  <SmartDownloadButton big openStore />
+                  <SmartDownloadButton big openStore locale={locale} />
                 </div>
                 <div className="mt-4">
-                  <StoreButtons compact large onSoon={scrollToDownload} />
+                  <StoreButtons compact large onSoon={scrollToDownload} locale={locale} />
                 </div>
               </div>
 
@@ -118,12 +161,12 @@ export function DownloadSection() {
                 <div id="qr-descarga" className="w-full max-w-[320px] rounded-[26px] bg-paper text-ink p-6 text-center shadow-2xl rotate-[1.5deg]">
                   <BrandIcon size={64} />
                   <p className="font-fraunces mt-3 text-2xl font-black">Citando<em className="font-light text-clay">Ando</em></p>
-                  <p className="font-jbmono text-[10.5px] uppercase tracking-[0.2em] text-ink/70">kindle → imagen → IG</p>
+                  <p className="font-jbmono text-[10.5px] uppercase tracking-[0.2em] text-ink/70">{isEn ? "kindle → image → IG" : "kindle → imagen → IG"}</p>
                   {qrOk ? (
                     <div className="mx-auto mt-4 w-fit rounded-2xl border border-ink/10 bg-white p-3">
                       <img
                         src="/qr-app.svg"
-                        alt="QR para descargar CitandoAndo"
+                        alt={isEn ? "QR code to download CitandoAndo" : "QR para descargar CitandoAndo"}
                         width={160}
                         height={160}
                         className="h-40 w-40"
@@ -137,10 +180,12 @@ export function DownloadSection() {
                       <QrCode className="h-10 w-10 text-ink/30" />
                     </div>
                   )}
-                  <p className="mt-3 text-[13px] font-semibold">Escanea con tu móvil 📱</p>
-                  <p className="text-[12px] text-ink/70">Te lleva a la App Store</p>
+                  <p className="mt-3 text-[13px] font-semibold">{isEn ? "Scan with your iPhone 📱" : "Escanea con tu móvil 📱"}</p>
+                  <p className="text-[12px] text-ink/70">{isEn ? "Opens the App Store" : "Te lleva a la App Store"}</p>
                 </div>
-                <p className="font-jbmono text-[10.5px] uppercase tracking-[0.2em] text-paper/70">Disponible en App Store · solo iPhone</p>
+                <p className="font-jbmono text-[10.5px] uppercase tracking-[0.2em] text-paper/70">
+                  {isEn ? "Available on App Store · iPhone only" : "Disponible en App Store · solo iPhone"}
+                </p>
               </div>
             </div>
           </div>
@@ -151,7 +196,8 @@ export function DownloadSection() {
 }
 
 /* ── Barra fija de descarga (aparece al hacer scroll) ── */
-export function StickyDownloadBar() {
+export function StickyDownloadBar({ locale = "es" }: { locale?: "es" | "en" }) {
+  const isEn = locale === "en";
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -166,15 +212,15 @@ export function StickyDownloadBar() {
   }, []);
 
   return (
-    <aside aria-label="Descargar la app" className={`fixed inset-x-0 bottom-0 z-50 px-3 pb-3 transition-all duration-500 ${show ? "translate-y-0 opacity-100" : "translate-y-24 opacity-0 pointer-events-none"}`}>
+    <aside aria-label={isEn ? "Download the app" : "Descargar la app"} className={`fixed inset-x-0 bottom-0 z-50 px-3 pb-3 transition-all duration-500 ${show ? "translate-y-0 opacity-100" : "translate-y-24 opacity-0 pointer-events-none"}`}>
       <div className="mx-auto flex max-w-xl items-center gap-3 rounded-2xl border border-paper/10 bg-ink/95 backdrop-blur-xl px-4 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
         <BrandIcon size={38} />
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="truncate text-[14px] font-bold text-paper">CitandoAndo · gratis</p>
-          <p className="truncate font-jbmono text-[10px] uppercase tracking-widest text-paper/70">tus subrayados → Instagram</p>
+          <p className="truncate text-[14px] font-bold text-paper">{isEn ? "CitandoAndo · free" : "CitandoAndo · gratis"}</p>
+          <p className="truncate font-jbmono text-[10px] uppercase tracking-widest text-paper/70">{isEn ? "your highlights → Instagram" : "tus subrayados → Instagram"}</p>
         </div>
         <button onClick={smartDownload} className="flex shrink-0 items-center gap-1.5 rounded-full bg-clay-deep px-5 py-2.5 text-[13.5px] font-bold text-white transition hover:bg-clay-text">
-          <Download className="h-4 w-4" /> Descargar
+          <Download className="h-4 w-4" /> {isEn ? "Download" : "Descargar"}
         </button>
       </div>
     </aside>

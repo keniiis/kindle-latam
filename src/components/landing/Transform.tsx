@@ -8,7 +8,8 @@ import { SmartDownloadButton } from "./Download";
 import { TEMPLATES, backgroundOf } from "@/lib/landing/core";
 
 /* ─– Comparador Antes / Después ───────────────────── */
-function BeforeAfter() {
+function BeforeAfter({ locale = "es" }: { locale?: "es" | "en" }) {
+  const isEn = locale === "en";
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(50);
   const dragging = useRef(false);
@@ -50,7 +51,7 @@ function BeforeAfter() {
       ref={ref}
       role="slider"
       tabIndex={0}
-      aria-label="Comparador antes y después"
+      aria-label={isEn ? "Before and after slider" : "Comparador antes y después"}
       aria-valuemin={6}
       aria-valuemax={94}
       aria-valuenow={Math.round(pos)}
@@ -77,11 +78,24 @@ function BeforeAfter() {
             <FileText className="h-4 w-4 text-gold" /> My Clippings.txt · 214 KB
           </span>
           <span className="rounded-full bg-paper/10 border border-paper/15 px-3 py-1 text-[10px] tracking-[0.18em] text-paper/60">
-            Antes · caos olvidado
+            {isEn ? "Before · forgotten chaos" : "Antes · caos olvidado"}
           </span>
         </div>
         <pre className="mt-5 font-jbmono text-[12.5px] sm:text-[13.5px] leading-[2] text-paper/70 whitespace-pre-wrap">
-{`Don Quijote de la Mancha (Miguel de Cervantes)
+{isEn
+? `The Little Prince (Antoine de Saint-Exupéry)
+- Your Highlight on page 63 | Added on…
+It is only with the heart that one can see
+rightly; what is essential is invisible…
+==========
+Meditations (Marcus Aurelius)
+- Your Highlight on page 42 | Added on…
+The happiness of your life depends upon
+the quality of your thoughts.
+==========
+Atomic Habits (James Clear)
+- Your Highlight on page 18 | Added on…`
+: `Don Quijote de la Mancha (Miguel de Cervantes)
 - Your Highlight on page 145 | Added on…
 La libertad, Sancho, es uno de los más
 preciosos dones que a los hombres…
@@ -101,15 +115,19 @@ Ficciones (Jorge Luis Borges)
         <div className="flex h-full flex-col items-center justify-center bg-[#425F3B] px-8 text-center text-white">
           <span className="font-fraunces font-black leading-none" style={{ fontSize: 64, color: "#2C4427" }}>“”</span>
           <p className="font-grotesk font-bold text-[19px] sm:text-[24px] leading-[1.45] max-w-md -mt-3">
-            “La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos.”
+            {isEn
+              ? "“It is only with the heart that one can see rightly; what is essential is invisible to the eye.”"
+              : "“La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos.”"}
           </p>
           <span className="mt-5 h-[3px] w-12 rounded-full bg-[#B9D2AF]" />
-          <p className="mt-3 text-[12px] font-bold uppercase" style={{ letterSpacing: "0.22em" }}>Miguel de Cervantes</p>
-          <p className="mt-1 text-[13px] text-white/90">Don Quijote de la Mancha</p>
+          <p className="mt-3 text-[12px] font-bold uppercase" style={{ letterSpacing: "0.22em" }}>
+            {isEn ? "Antoine de Saint-Exupéry" : "Miguel de Cervantes"}
+          </p>
+          <p className="mt-1 text-[13px] text-white/90">{isEn ? "The Little Prince" : "Don Quijote de la Mancha"}</p>
           <p className="mt-5 font-jbmono text-[10.5px] uppercase tracking-[0.2em] text-white/85">● CitandoAndo</p>
         </div>
         <span className="absolute right-5 sm:right-8 top-6 flex items-center gap-1.5 rounded-full bg-white/15 border border-white/20 backdrop-blur px-3.5 py-1.5 font-jbmono text-[10.5px] uppercase tracking-[0.18em]">
-          <ImageDown className="h-3.5 w-3.5" /> Después · PNG 1080px
+          <ImageDown className="h-3.5 w-3.5" /> {isEn ? "After · 1080px PNG" : "Después · PNG 1080px"}
         </span>
       </div>
 
@@ -121,7 +139,7 @@ Ficciones (Jorge Luis Borges)
       >
         <ChevronsLeftRight className="h-5 w-5" />
         <span className="absolute -bottom-7 whitespace-nowrap rounded-full bg-ink/80 px-3 py-1 font-jbmono text-[10px] uppercase tracking-widest text-paper flex items-center gap-1">
-          <MoveHorizontal className="h-3 w-3" /> arrastra
+          <MoveHorizontal className="h-3 w-3" /> {isEn ? "drag" : "arrastra"}
         </span>
       </div>
     </div>
@@ -129,13 +147,21 @@ Ficciones (Jorge Luis Borges)
 }
 
 /* ─– Sección completa ─────────────────────────────── */
-export function TransformSection() {
-  const minis = [
-    { tpl: "negro", q: "Todo lo que empieza como comedia acaba como tragedia.", a: "Bolaño" },
-    { tpl: "papel", q: "Los libros son espejos.", a: "Ruiz Zafón" },
-    { tpl: "arrugado", q: "Es tan corto el amor, y es tan largo el olvido.", a: "Neruda" },
-    { tpl: "blanco", q: "El universo es una Biblioteca.", a: "Borges" },
-  ];
+export function TransformSection({ locale = "es" }: { locale?: "es" | "en" }) {
+  const isEn = locale === "en";
+  const minis = isEn
+    ? [
+        { tpl: "negro", q: "The happiness of your life depends upon the quality of your thoughts.", a: "Marcus Aurelius" },
+        { tpl: "papel", q: "A room without books is like a body without a soul.", a: "Cicero" },
+        { tpl: "arrugado", q: "Not all those who wander are lost.", a: "J.R.R. Tolkien" },
+        { tpl: "blanco", q: "The universe is a Library.", a: "Borges" },
+      ]
+    : [
+        { tpl: "negro", q: "Todo lo que empieza como comedia acaba como tragedia.", a: "Bolaño" },
+        { tpl: "papel", q: "Los libros son espejos.", a: "Ruiz Zafón" },
+        { tpl: "arrugado", q: "Es tan corto el amor, y es tan largo el olvido.", a: "Neruda" },
+        { tpl: "blanco", q: "El universo es una Biblioteca.", a: "Borges" },
+      ];
 
   return (
     <section id="demo" className="bg-paper py-14 sm:py-20 scroll-mt-24">
@@ -143,26 +169,38 @@ export function TransformSection() {
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <p className="font-jbmono text-[11px] uppercase tracking-[0.24em] text-clay-text">● La prueba · antes / después</p>
+              <p className="font-jbmono text-[11px] uppercase tracking-[0.24em] text-clay-text">
+                {isEn ? "● The proof · before / after" : "● La prueba · antes / después"}
+              </p>
               <h2 className="font-fraunces mt-2 text-4xl sm:text-5xl font-black tracking-tight leading-[0.95]">
-                Del txt olvidado<br />al post <span className="italic font-light text-clay">que presumes.</span>
+                {isEn ? (
+                  <>From forgotten txt<br />to a post <span className="italic font-light text-clay">you love sharing.</span></>
+                ) : (
+                  <>Del txt olvidado<br />al post <span className="italic font-light text-clay">que presumes.</span></>
+                )}
               </h2>
             </div>
-            <p className="max-w-sm text-[14.5px] text-ink/60">Arrastra el divisor y compruébalo tú mismo: mismo subrayado, dos vidas distintas.</p>
+            <p className="max-w-sm text-[14.5px] text-ink/60">
+              {isEn
+                ? "Drag the slider and see for yourself: the exact same highlight, two completely different lives."
+                : "Arrastra el divisor y compruébalo tú mismo: mismo subrayado, dos vidas distintas."}
+            </p>
           </div>
         </Reveal>
 
         <Reveal delay={120}>
           <div className="mt-7">
-            <BeforeAfter />
+            <BeforeAfter locale={locale} />
           </div>
         </Reveal>
 
         <div className="mt-6 flex justify-center">
           <Reveal delay={200}>
             <div className="flex flex-col items-center gap-2 rounded-2xl bg-ink px-7 py-5 text-center">
-              <SmartDownloadButton />
-              <p className="font-jbmono text-[10.5px] uppercase tracking-[0.18em] text-paper/70">{COPY.freeNoReg}</p>
+              <SmartDownloadButton locale={locale} />
+              <p className="font-jbmono text-[10.5px] uppercase tracking-[0.18em] text-paper/70">
+                {isEn ? "Free to start · No account" : COPY.freeNoReg}
+              </p>
             </div>
           </Reveal>
         </div>
@@ -170,7 +208,9 @@ export function TransformSection() {
         {/* mini muro de estilos */}
         <Reveal delay={100}>
           <div className="mt-8">
-            <p className="text-center font-jbmono text-[11px] uppercase tracking-[0.22em] text-ink/70">Algunos estilos de ejemplo</p>
+            <p className="text-center font-jbmono text-[11px] uppercase tracking-[0.22em] text-ink/70">
+              {isEn ? "A few sample styles" : "Algunos estilos de ejemplo"}
+            </p>
             <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
               {minis.map((m, i) => {
                 const t = TEMPLATES.find((x) => x.id === m.tpl)!;
