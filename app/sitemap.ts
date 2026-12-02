@@ -21,6 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
         { url: `${baseUrl}/soporte`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.4 },
         { url: `${baseUrl}/privacidad`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.4 },
+        { url: `${baseUrl}/en`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+        { url: `${baseUrl}/en/support`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.4 },
+        { url: `${baseUrl}/en/privacy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.4 },
     ];
 
     // Rutas dinámicas del blog

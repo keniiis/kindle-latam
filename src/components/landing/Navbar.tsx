@@ -62,6 +62,12 @@ export default function Navbar({ onDownload }: { onDownload: () => void }) {
           </div>
 
           <div className="hidden lg:flex items-center gap-3">
+            <a
+              href="/en"
+              className="font-jbmono text-[11px] uppercase tracking-[0.16em] text-ink/60 hover:text-ink border border-ink/15 rounded-full px-2.5 py-1 transition"
+            >
+              EN
+            </a>
             <button
               onClick={onDownload}
               className="group relative overflow-hidden rounded-full bg-clay-deep px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-clay-text"
